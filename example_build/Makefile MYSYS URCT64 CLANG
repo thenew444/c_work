@@ -1,0 +1,27 @@
+# Compiler and Flags
+CC = clang
+# Added -O2 for a little speed boost, feel free to keep -g for debugging
+CFLAGS = -Wall -Wextra -Iinclude -g
+
+# Folders
+SRC_DIR = src
+BIN_DIR = bin
+
+# Files
+SOURCES = $(wildcard $(SRC_DIR)/*.c)
+TARGET = $(BIN_DIR)/app.exe
+
+# Default Rule
+all: $(TARGET)
+
+$(TARGET): $(SOURCES)
+	@mkdir -p $(BIN_DIR)
+	$(CC) $(CFLAGS) $(SOURCES) -o $(TARGET)
+
+# Clean Rule
+clean:
+	rm -rf $(BIN_DIR)
+
+# Run Rule
+run: all
+	./$(TARGET)

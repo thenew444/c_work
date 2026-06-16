@@ -1,0 +1,17 @@
+# Ignore compiled executables
+bin/
+*.exe
+
+apps/
+*.exe
+# Ignore temporary build/object files
+build/
+*.o
+*.obj
+
+# Ignore VS Code specific settings
+.vscode/
+
+# Ignore log files produced by your program
+*.log
+*.csv
